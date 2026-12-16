@@ -7,6 +7,10 @@
 > Archiv: https://lore.kernel.org/all/20260930165052.4998-1-eduard.hart@etik.com/
 > Patchwork (09.10.2026): State **New**, Delegate **jjohnson**:
 > https://patchwork.kernel.org/m/20260930165052.4998-1-eduard.hart@etik.com/
+> Stand 16.12.2026: unverändert **New**, keine Reaktion von Jeff.
+> **Ping verschickt am 16.12.2026** als Antwort im Thread (In-Reply-To auf die
+> Message-ID oben, gleiche Empfänger), Hinweis auf den unabhängigen Test auf
+> einem zweiten RE700X.
 
 `0001-wifi-ath11k-use-smaller-DP-rings-on-low-memory-syste.patch` bringt die
 Speicherreduktion für 256-MB-Geräte in den offiziellen Linux-Kernel. Darum hat
