@@ -1,0 +1,59 @@
+name: Publish RE700X Wi-Fi test release
+
+# One-off: publish the artifact of test build run #17 (run id 50098538928,
+# commit 3c006b6) as a GitHub pre-release, so it can be downloaded without
+# a GitHub login and does not expire after 30 days.
+
+on:
+  push:
+    branches:
+      - 'claude/**'
+    paths:
+      - '.github/workflows/re700x-publish-test-release.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  RUN_ID: '50098538928'
+  TAG: re700x-wifi-test-2026-12-17
+  TARGET: 3c006b6661ddc639fa499f3c21610a7411626294
+
+jobs:
+  publish:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: re700x-test-image-run17
+          path: out
+          run-id: ${{ env.RUN_ID }}
+          github-token: ${{ github.token }}
+
+      - name: Verify checksums
+        working-directory: out
+        run: |
+          ls -l
+          cat BUILD-INFO.txt
+          sha256sum -c SHA256SUMS
+
+      - name: Create pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG exists already, nothing to do"; exit 0
+          fi
+          gh release create "$TAG" --prerelease --target "$TARGET" \
+            --title "RE700X Wi-Fi test image (2026-12-17, OpenWrt main c943fbc8)" \
+            --notes-file upstream-pr-23982/wifi-on-main/RELEASE-NOTES.md \
+            out/re700x-prtest-sysupgrade.bin \
+            out/re700x-prtest-factory-webflash.bin \
+            out/re700x-prtest-recovery-initramfs.itb \
+            out/SHA256SUMS out/BUILD-INFO.txt
